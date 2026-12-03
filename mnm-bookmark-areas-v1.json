@@ -1,0 +1,4106 @@
+{
+  "schemaVersion": 1,
+  "dataset": "mnm-bookmark-areas",
+  "revision": "2026-12-03-draft-1",
+  "notes": [
+    "Existing TYPE/SKILL IDs and storage must not be overwritten.",
+    "New bookmark IDs are immutable after import; order is independent.",
+    "Only middle 1-1 names and order are user approved. Curriculum and textbook verification pending for all courses.",
+    "No automatic production import."
+  ],
+  "counts": {
+    "courses": 17,
+    "areas": 479,
+    "approved": 28,
+    "draft": 451
+  },
+  "courses": [
+    {
+      "id": "bm-e4-1",
+      "name": "초4-1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e4-1-u01",
+          "name": "큰 수",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e4-1-u01-a01",
+              "name": "자릿값",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u01-a02",
+              "name": "큰 수 읽기와 쓰기",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u01-a03",
+              "name": "뛰어 세기",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u01-a04",
+              "name": "대소 비교",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-1-u02",
+          "name": "각도",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e4-1-u02-a01",
+              "name": "각의 크기",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u02-a02",
+              "name": "각도 측정",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u02-a03",
+              "name": "각도 계산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u02-a04",
+              "name": "삼각형과 사각형의 각",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-1-u03",
+          "name": "곱셈과 나눗셈",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e4-1-u03-a01",
+              "name": "곱셈",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u03-a02",
+              "name": "나눗셈",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u03-a03",
+              "name": "몫과 나머지",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u03-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-1-u04",
+          "name": "평면도형의 이동",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e4-1-u04-a01",
+              "name": "밀기",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u04-a02",
+              "name": "뒤집기",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u04-a03",
+              "name": "돌리기",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u04-a04",
+              "name": "복합 이동",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-1-u05",
+          "name": "막대그래프",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e4-1-u05-a01",
+              "name": "그래프 읽기",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u05-a02",
+              "name": "그래프 그리기",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u05-a03",
+              "name": "자료 해석",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-1-u06",
+          "name": "규칙 찾기",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e4-1-u06-a01",
+              "name": "수의 규칙",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u06-a02",
+              "name": "도형의 규칙",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-1-u06-a03",
+              "name": "계산식의 규칙",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-e4-2",
+      "name": "초4-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e4-2-u01",
+          "name": "분수의 덧셈과 뺄셈",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e4-2-u01-a01",
+              "name": "진분수 계산",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u01-a02",
+              "name": "대분수 계산",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u01-a03",
+              "name": "받아올림·받아내림",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u01-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-2-u02",
+          "name": "삼각형",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e4-2-u02-a01",
+              "name": "변에 따른 분류",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u02-a02",
+              "name": "각에 따른 분류",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u02-a03",
+              "name": "삼각형의 성질",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-2-u03",
+          "name": "소수의 덧셈과 뺄셈",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e4-2-u03-a01",
+              "name": "자릿값",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u03-a02",
+              "name": "소수의 크기",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u03-a03",
+              "name": "덧셈과 뺄셈",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u03-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-2-u04",
+          "name": "사각형",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e4-2-u04-a01",
+              "name": "수직과 평행",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u04-a02",
+              "name": "사다리꼴",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u04-a03",
+              "name": "평행사변형",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u04-a04",
+              "name": "마름모",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u04-a05",
+              "name": "직사각형과 정사각형",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u04-a06",
+              "name": "사각형의 관계",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-2-u05",
+          "name": "꺾은선그래프",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e4-2-u05-a01",
+              "name": "그래프 읽기",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u05-a02",
+              "name": "그래프 그리기",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u05-a03",
+              "name": "자료 해석",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e4-2-u06",
+          "name": "다각형",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e4-2-u06-a01",
+              "name": "다각형",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u06-a02",
+              "name": "정다각형",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u06-a03",
+              "name": "대각선",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e4-2-u06-a04",
+              "name": "도형 구성",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-e5-1",
+      "name": "초5-1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e5-1-u01",
+          "name": "자연수의 혼합계산",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e5-1-u01-a01",
+              "name": "계산 순서",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u01-a02",
+              "name": "혼합계산",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u01-a03",
+              "name": "활용",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-1-u02",
+          "name": "약수와 배수",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e5-1-u02-a01",
+              "name": "약수와 배수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u02-a02",
+              "name": "공약수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u02-a03",
+              "name": "최대공약수",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u02-a04",
+              "name": "공배수",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u02-a05",
+              "name": "최소공배수",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u02-a06",
+              "name": "활용",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-1-u03",
+          "name": "규칙과 대응",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e5-1-u03-a01",
+              "name": "대응관계",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u03-a02",
+              "name": "대응표",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u03-a03",
+              "name": "식으로 표현하기",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u03-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-1-u04",
+          "name": "약분과 통분",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e5-1-u04-a01",
+              "name": "크기가 같은 분수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u04-a02",
+              "name": "약분",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u04-a03",
+              "name": "통분",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u04-a04",
+              "name": "분수의 대소 비교",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-1-u05",
+          "name": "분수의 덧셈과 뺄셈",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e5-1-u05-a01",
+              "name": "진분수 계산",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u05-a02",
+              "name": "대분수 계산",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u05-a03",
+              "name": "혼합계산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u05-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-1-u06",
+          "name": "다각형의 둘레와 넓이",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e5-1-u06-a01",
+              "name": "둘레",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a02",
+              "name": "넓이의 단위",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a03",
+              "name": "직사각형",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a04",
+              "name": "평행사변형",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a05",
+              "name": "삼각형",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a06",
+              "name": "마름모",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a07",
+              "name": "사다리꼴",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-1-u06-a08",
+              "name": "복합도형",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-e5-2",
+      "name": "초5-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e5-2-u01",
+          "name": "수의 범위와 어림하기",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e5-2-u01-a01",
+              "name": "이상과 이하",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u01-a02",
+              "name": "초과와 미만",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u01-a03",
+              "name": "올림·버림·반올림",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u01-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-2-u02",
+          "name": "분수의 곱셈",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e5-2-u02-a01",
+              "name": "분수와 자연수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u02-a02",
+              "name": "분수와 분수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u02-a03",
+              "name": "대분수의 곱셈",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u02-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-2-u03",
+          "name": "합동과 대칭",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e5-2-u03-a01",
+              "name": "합동",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u03-a02",
+              "name": "대응관계",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u03-a03",
+              "name": "선대칭",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u03-a04",
+              "name": "점대칭",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u03-a05",
+              "name": "활용",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-2-u04",
+          "name": "소수의 곱셈",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e5-2-u04-a01",
+              "name": "소수와 자연수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u04-a02",
+              "name": "소수와 소수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u04-a03",
+              "name": "소수점의 위치",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u04-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-2-u05",
+          "name": "직육면체",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e5-2-u05-a01",
+              "name": "구성요소",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u05-a02",
+              "name": "면과 모서리의 관계",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u05-a03",
+              "name": "겨냥도",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u05-a04",
+              "name": "전개도",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e5-2-u06",
+          "name": "평균과 가능성",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e5-2-u06-a01",
+              "name": "평균",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u06-a02",
+              "name": "평균의 활용",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e5-2-u06-a03",
+              "name": "가능성의 표현과 비교",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-e6-1",
+      "name": "초6-1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e6-1-u01",
+          "name": "분수의 나눗셈",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e6-1-u01-a01",
+              "name": "자연수의 나눗셈과 분수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u01-a02",
+              "name": "분수와 자연수의 나눗셈",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u01-a03",
+              "name": "활용",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-1-u02",
+          "name": "각기둥과 각뿔",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e6-1-u02-a01",
+              "name": "각기둥",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u02-a02",
+              "name": "각뿔",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u02-a03",
+              "name": "구성요소",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u02-a04",
+              "name": "전개도",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-1-u03",
+          "name": "소수의 나눗셈",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e6-1-u03-a01",
+              "name": "소수와 자연수의 나눗셈",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u03-a02",
+              "name": "몫의 소수점",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u03-a03",
+              "name": "몫과 나머지",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u03-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-1-u04",
+          "name": "비와 비율",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e6-1-u04-a01",
+              "name": "비",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u04-a02",
+              "name": "비율",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u04-a03",
+              "name": "백분율",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u04-a04",
+              "name": "비율의 활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-1-u05",
+          "name": "여러 가지 그래프",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e6-1-u05-a01",
+              "name": "띠그래프",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u05-a02",
+              "name": "원그래프",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u05-a03",
+              "name": "그래프 비교",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u05-a04",
+              "name": "자료 해석",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-1-u06",
+          "name": "직육면체의 부피와 겉넓이",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e6-1-u06-a01",
+              "name": "부피",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u06-a02",
+              "name": "부피 단위",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u06-a03",
+              "name": "겉넓이",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-1-u06-a04",
+              "name": "복합입체도형",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-e6-2",
+      "name": "초6-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-e6-2-u01",
+          "name": "분수의 나눗셈",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-e6-2-u01-a01",
+              "name": "분수와 분수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u01-a02",
+              "name": "대분수 계산",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u01-a03",
+              "name": "혼합계산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u01-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-2-u02",
+          "name": "소수의 나눗셈",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-e6-2-u02-a01",
+              "name": "소수와 소수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u02-a02",
+              "name": "몫의 어림",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u02-a03",
+              "name": "몫과 나머지",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u02-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-2-u03",
+          "name": "공간과 입체",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-e6-2-u03-a01",
+              "name": "쌓기나무",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u03-a02",
+              "name": "보는 방향",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u03-a03",
+              "name": "층별 모양",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u03-a04",
+              "name": "개수 추론",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-2-u04",
+          "name": "비례식과 비례배분",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-e6-2-u04-a01",
+              "name": "비의 성질",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u04-a02",
+              "name": "비례식",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u04-a03",
+              "name": "비례배분",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u04-a04",
+              "name": "활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-2-u05",
+          "name": "원의 넓이",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-e6-2-u05-a01",
+              "name": "원주율",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u05-a02",
+              "name": "원주",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u05-a03",
+              "name": "원의 넓이",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u05-a04",
+              "name": "복합도형",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-e6-2-u06",
+          "name": "원기둥·원뿔·구",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-e6-2-u06-a01",
+              "name": "원기둥",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u06-a02",
+              "name": "원기둥의 전개도",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u06-a03",
+              "name": "원뿔",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-e6-2-u06-a04",
+              "name": "구",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m1-1",
+      "name": "중1-1",
+      "status": "approved",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m1-1-u01",
+          "name": "소인수분해",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m1-1-u01-a01",
+              "name": "자연수의 분류",
+              "order": 1,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a02",
+              "name": "거듭제곱",
+              "order": 2,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a03",
+              "name": "소인수분해",
+              "order": 3,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a04",
+              "name": "제곱수",
+              "order": 4,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a05",
+              "name": "약수의 개수",
+              "order": 5,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a06",
+              "name": "최대공약수",
+              "order": 6,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a07",
+              "name": "최소공배수",
+              "order": 7,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u01-a08",
+              "name": "G.L의 활용",
+              "order": 8,
+              "status": "approved",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-1-u02",
+          "name": "정수와 유리수",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m1-1-u02-a01",
+              "name": "수체계",
+              "order": 1,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u02-a02",
+              "name": "절댓값",
+              "order": 2,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u02-a03",
+              "name": "수직선",
+              "order": 3,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u02-a04",
+              "name": "사칙연산",
+              "order": 4,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u02-a05",
+              "name": "분배법칙",
+              "order": 5,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u02-a06",
+              "name": "혼합계산",
+              "order": 6,
+              "status": "approved",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-1-u03",
+          "name": "문자와 식",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m1-1-u03-a01",
+              "name": "표기법",
+              "order": 1,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a02",
+              "name": "대입",
+              "order": 2,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a03",
+              "name": "용어",
+              "order": 3,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a04",
+              "name": "일차식",
+              "order": 4,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a05",
+              "name": "사칙연산",
+              "order": 5,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a06",
+              "name": "항등식",
+              "order": 6,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a07",
+              "name": "일차방정식",
+              "order": 7,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a08",
+              "name": "특수해",
+              "order": 8,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a09",
+              "name": "활용(기본)",
+              "order": 9,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u03-a10",
+              "name": "활용(심화)",
+              "order": 10,
+              "status": "approved",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-1-u04",
+          "name": "좌표평면과 그래프",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-m1-1-u04-a01",
+              "name": "좌표평면",
+              "order": 1,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u04-a02",
+              "name": "그래프",
+              "order": 2,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u04-a03",
+              "name": "정비례",
+              "order": 3,
+              "status": "approved",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-1-u04-a04",
+              "name": "반비례",
+              "order": 4,
+              "status": "approved",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m1-2",
+      "name": "중1-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m1-2-u01",
+          "name": "기본도형",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m1-2-u01-a01",
+              "name": "기본도형",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a02",
+              "name": "각",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a03",
+              "name": "위치관계",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a04",
+              "name": "평행선",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a05",
+              "name": "작도",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a06",
+              "name": "삼각형의 결정조건",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u01-a07",
+              "name": "합동조건",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-2-u02",
+          "name": "평면도형",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m1-2-u02-a01",
+              "name": "대각선",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u02-a02",
+              "name": "내각과 외각",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u02-a03",
+              "name": "정다각형",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u02-a04",
+              "name": "호와 현",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u02-a05",
+              "name": "부채꼴",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u02-a06",
+              "name": "넓이 활용",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-2-u03",
+          "name": "입체도형",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m1-2-u03-a01",
+              "name": "다면체",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u03-a02",
+              "name": "정다면체",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u03-a03",
+              "name": "회전체",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u03-a04",
+              "name": "겉넓이",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u03-a05",
+              "name": "부피",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u03-a06",
+              "name": "활용",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m1-2-u04",
+          "name": "자료의 정리와 해석",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-m1-2-u04-a01",
+              "name": "대푯값",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u04-a02",
+              "name": "줄기와 잎 그림",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u04-a03",
+              "name": "도수분포표",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u04-a04",
+              "name": "히스토그램",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u04-a05",
+              "name": "도수분포다각형",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m1-2-u04-a06",
+              "name": "상대도수",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m2-1",
+      "name": "중2-1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m2-1-u01",
+          "name": "유리수와 순환소수",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m2-1-u01-a01",
+              "name": "유한소수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u01-a02",
+              "name": "순환소수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u01-a03",
+              "name": "분수와 소수의 변환",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u01-a04",
+              "name": "순환소수의 활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-1-u02",
+          "name": "식의 계산",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m2-1-u02-a01",
+              "name": "지수법칙",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u02-a02",
+              "name": "단항식의 계산",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u02-a03",
+              "name": "다항식의 계산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u02-a04",
+              "name": "식의 활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-1-u03",
+          "name": "일차부등식",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m2-1-u03-a01",
+              "name": "부등식의 성질",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u03-a02",
+              "name": "일차부등식",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u03-a03",
+              "name": "특수해",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u03-a04",
+              "name": "활용(기본)",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u03-a05",
+              "name": "활용(심화)",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-1-u04",
+          "name": "연립방정식",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-m2-1-u04-a01",
+              "name": "해의 의미",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u04-a02",
+              "name": "대입법",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u04-a03",
+              "name": "가감법",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u04-a04",
+              "name": "특수해",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u04-a05",
+              "name": "활용(기본)",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u04-a06",
+              "name": "활용(심화)",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-1-u05",
+          "name": "일차함수",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-m2-1-u05-a01",
+              "name": "함수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a02",
+              "name": "그래프",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a03",
+              "name": "기울기",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a04",
+              "name": "절편",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a05",
+              "name": "평행과 일치",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a06",
+              "name": "식 구하기",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a07",
+              "name": "그래프 활용",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a08",
+              "name": "일차방정식과 그래프",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-1-u05-a09",
+              "name": "연립방정식과 그래프",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m2-2",
+      "name": "중2-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m2-2-u01",
+          "name": "삼각형의 성질",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m2-2-u01-a01",
+              "name": "이등변삼각형",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u01-a02",
+              "name": "직각삼각형의 합동",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u01-a03",
+              "name": "외심",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u01-a04",
+              "name": "내심",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-2-u02",
+          "name": "사각형의 성질",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m2-2-u02-a01",
+              "name": "평행사변형",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a02",
+              "name": "평행사변형의 판별",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a03",
+              "name": "직사각형",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a04",
+              "name": "마름모",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a05",
+              "name": "정사각형",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a06",
+              "name": "등변사다리꼴",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a07",
+              "name": "사각형의 관계",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u02-a08",
+              "name": "넓이 활용",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-2-u03",
+          "name": "도형의 닮음",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m2-2-u03-a01",
+              "name": "닮음비",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a02",
+              "name": "삼각형의 닮음조건",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a03",
+              "name": "평행선과 선분의 비",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a04",
+              "name": "각의 이등분선",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a05",
+              "name": "중점연결정리",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a06",
+              "name": "무게중심",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a07",
+              "name": "넓이비",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a08",
+              "name": "부피비",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u03-a09",
+              "name": "닮음의 활용",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-2-u04",
+          "name": "피타고라스 정리",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-m2-2-u04-a01",
+              "name": "피타고라스 정리",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u04-a02",
+              "name": "역",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u04-a03",
+              "name": "평면도형 활용",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u04-a04",
+              "name": "입체도형 활용",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m2-2-u05",
+          "name": "확률",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-m2-2-u05-a01",
+              "name": "경우의 수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a02",
+              "name": "합의 법칙",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a03",
+              "name": "곱의 법칙",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a04",
+              "name": "배열",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a05",
+              "name": "확률의 성질",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a06",
+              "name": "여사건",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a07",
+              "name": "확률의 계산",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m2-2-u05-a08",
+              "name": "활용",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m3-1",
+      "name": "중3-1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m3-1-u01",
+          "name": "제곱근과 실수",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m3-1-u01-a01",
+              "name": "제곱근",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a02",
+              "name": "제곱근의 성질",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a03",
+              "name": "무리수",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a04",
+              "name": "실수와 수직선",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a05",
+              "name": "대소 비교",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a06",
+              "name": "근호의 변형",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a07",
+              "name": "유리화",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a08",
+              "name": "사칙연산",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u01-a09",
+              "name": "혼합계산",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m3-1-u02",
+          "name": "다항식의 곱셈과 인수분해",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m3-1-u02-a01",
+              "name": "곱셈공식",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a02",
+              "name": "곱셈공식의 변형",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a03",
+              "name": "곱셈공식의 활용",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a04",
+              "name": "공통인수",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a05",
+              "name": "인수분해 공식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a06",
+              "name": "치환",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u02-a07",
+              "name": "인수분해 활용",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m3-1-u03",
+          "name": "이차방정식",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m3-1-u03-a01",
+              "name": "해의 의미",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a02",
+              "name": "인수분해 풀이",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a03",
+              "name": "제곱근 풀이",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a04",
+              "name": "완전제곱식 풀이",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a05",
+              "name": "근의 공식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a06",
+              "name": "중근",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a07",
+              "name": "근의 조건",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a08",
+              "name": "활용(기본)",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u03-a09",
+              "name": "활용(심화)",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m3-1-u04",
+          "name": "이차함수",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-m3-1-u04-a01",
+              "name": "이차함수의 그래프",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a02",
+              "name": "평행이동",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a03",
+              "name": "꼭짓점",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a04",
+              "name": "축",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a05",
+              "name": "그래프의 성질",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a06",
+              "name": "식의 변형",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a07",
+              "name": "식 구하기",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-1-u04-a08",
+              "name": "그래프 활용",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-m3-2",
+      "name": "중3-2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-m3-2-u01",
+          "name": "삼각비",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-m3-2-u01-a01",
+              "name": "삼각비의 정의",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u01-a02",
+              "name": "특수각",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u01-a03",
+              "name": "삼각비의 관계",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u01-a04",
+              "name": "길이 구하기",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u01-a05",
+              "name": "높이와 거리",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u01-a06",
+              "name": "넓이 활용",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m3-2-u02",
+          "name": "원의 성질",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-m3-2-u02-a01",
+              "name": "현",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a02",
+              "name": "접선",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a03",
+              "name": "접선의 길이",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a04",
+              "name": "원주각",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a05",
+              "name": "중심각과 원주각",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a06",
+              "name": "원에 내접하는 사각형",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a07",
+              "name": "접선과 현이 이루는 각",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u02-a08",
+              "name": "원주각의 활용",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-m3-2-u03",
+          "name": "통계",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-m3-2-u03-a01",
+              "name": "대푯값",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a02",
+              "name": "편차",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a03",
+              "name": "분산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a04",
+              "name": "표준편차",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a05",
+              "name": "자료의 변환",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a06",
+              "name": "산점도",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-m3-2-u03-a07",
+              "name": "상관관계",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-h-common1",
+      "name": "공통수학1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-h-common1-u01",
+          "name": "다항식",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-h-common1-u01-a01",
+              "name": "다항식의 연산",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a02",
+              "name": "곱셈공식",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a03",
+              "name": "곱셈공식의 변형",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a04",
+              "name": "다항식의 나눗셈",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a05",
+              "name": "항등식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a06",
+              "name": "미정계수법",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a07",
+              "name": "나머지정리",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a08",
+              "name": "인수정리",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a09",
+              "name": "조립제법",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u01-a10",
+              "name": "인수분해",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common1-u02",
+          "name": "방정식",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-h-common1-u02-a01",
+              "name": "복소수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a02",
+              "name": "켤레복소수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a03",
+              "name": "복소수의 연산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a04",
+              "name": "이차방정식",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a05",
+              "name": "판별식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a06",
+              "name": "근과 계수의 관계",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a07",
+              "name": "이차함수와 방정식",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a08",
+              "name": "이차함수의 최대·최소",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a09",
+              "name": "삼차방정식",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a10",
+              "name": "사차방정식",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u02-a11",
+              "name": "연립방정식",
+              "order": 11,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common1-u03",
+          "name": "부등식",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-h-common1-u03-a01",
+              "name": "연립일차부등식",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u03-a02",
+              "name": "절댓값 부등식",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u03-a03",
+              "name": "이차부등식",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u03-a04",
+              "name": "연립이차부등식",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u03-a05",
+              "name": "부등식의 활용",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common1-u04",
+          "name": "경우의 수",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-h-common1-u04-a01",
+              "name": "합의 법칙",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u04-a02",
+              "name": "곱의 법칙",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u04-a03",
+              "name": "순열",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u04-a04",
+              "name": "조건부 배열",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u04-a05",
+              "name": "조합",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u04-a06",
+              "name": "조건부 선택",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common1-u05",
+          "name": "행렬",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-h-common1-u05-a01",
+              "name": "행렬의 정의",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u05-a02",
+              "name": "덧셈과 뺄셈",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u05-a03",
+              "name": "실수배",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u05-a04",
+              "name": "행렬의 곱셈",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common1-u05-a05",
+              "name": "행렬의 활용",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-h-common2",
+      "name": "공통수학2",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-h-common2-u01",
+          "name": "도형의 방정식",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-h-common2-u01-a01",
+              "name": "두 점 사이의 거리",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a02",
+              "name": "내분점",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a03",
+              "name": "직선의 방정식",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a04",
+              "name": "평행과 수직",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a05",
+              "name": "점과 직선 사이의 거리",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a06",
+              "name": "원의 방정식",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a07",
+              "name": "원과 직선의 위치관계",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a08",
+              "name": "접선",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a09",
+              "name": "평행이동",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u01-a10",
+              "name": "대칭이동",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common2-u02",
+          "name": "집합과 명제",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-h-common2-u02-a01",
+              "name": "집합의 표현",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a02",
+              "name": "포함관계",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a03",
+              "name": "집합의 연산",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a04",
+              "name": "원소의 개수",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a05",
+              "name": "명제와 조건",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a06",
+              "name": "역과 대우",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a07",
+              "name": "필요·충분조건",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a08",
+              "name": "명제의 증명",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u02-a09",
+              "name": "절대부등식",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-common2-u03",
+          "name": "함수와 그래프",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-h-common2-u03-a01",
+              "name": "함수의 정의",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a02",
+              "name": "함수의 분류",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a03",
+              "name": "합성함수",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a04",
+              "name": "역함수",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a05",
+              "name": "유리식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a06",
+              "name": "유리함수",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a07",
+              "name": "유리함수의 활용",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a08",
+              "name": "무리식",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a09",
+              "name": "무리함수",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-common2-u03-a10",
+              "name": "무리함수의 활용",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-h-algebra",
+      "name": "대수",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-h-algebra-u01",
+          "name": "지수와 로그",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-h-algebra-u01-a01",
+              "name": "거듭제곱근",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u01-a02",
+              "name": "지수의 확장",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u01-a03",
+              "name": "지수법칙",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u01-a04",
+              "name": "로그의 정의",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u01-a05",
+              "name": "로그의 성질",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u01-a06",
+              "name": "상용로그",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-algebra-u02",
+          "name": "지수함수와 로그함수",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-h-algebra-u02-a01",
+              "name": "지수함수의 그래프",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a02",
+              "name": "로그함수의 그래프",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a03",
+              "name": "그래프의 이동",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a04",
+              "name": "최대·최소",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a05",
+              "name": "지수방정식",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a06",
+              "name": "지수부등식",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a07",
+              "name": "로그방정식",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a08",
+              "name": "로그부등식",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u02-a09",
+              "name": "활용",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-algebra-u03",
+          "name": "삼각함수",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-h-algebra-u03-a01",
+              "name": "일반각",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a02",
+              "name": "호도법",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a03",
+              "name": "삼각함수의 정의",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a04",
+              "name": "삼각함수의 관계",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a05",
+              "name": "그래프",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a06",
+              "name": "주기",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a07",
+              "name": "그래프의 변형",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a08",
+              "name": "삼각방정식",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a09",
+              "name": "삼각부등식",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a10",
+              "name": "사인법칙",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a11",
+              "name": "코사인법칙",
+              "order": 11,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a12",
+              "name": "삼각형의 넓이",
+              "order": 12,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u03-a13",
+              "name": "활용",
+              "order": 13,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-algebra-u04",
+          "name": "수열",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-h-algebra-u04-a01",
+              "name": "등차수열",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a02",
+              "name": "등차수열의 합",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a03",
+              "name": "등비수열",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a04",
+              "name": "등비수열의 합",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a05",
+              "name": "시그마",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a06",
+              "name": "여러 가지 수열의 합",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a07",
+              "name": "계차수열",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a08",
+              "name": "수열의 귀납적 정의",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-algebra-u04-a09",
+              "name": "수학적 귀납법",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-h-calculus1",
+      "name": "미적분1",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-h-calculus1-u01",
+          "name": "함수의 극한",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u01-a01",
+              "name": "극한의 의미",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u01-a02",
+              "name": "좌극한과 우극한",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u01-a03",
+              "name": "극한의 성질",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u01-a04",
+              "name": "부정형",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u01-a05",
+              "name": "무한대의 극한",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u01-a06",
+              "name": "극한값의 활용",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-calculus1-u02",
+          "name": "함수의 연속",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u02-a01",
+              "name": "연속과 불연속",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u02-a02",
+              "name": "연속함수의 성질",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u02-a03",
+              "name": "최대·최소 정리",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u02-a04",
+              "name": "사잇값 정리",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-calculus1-u03",
+          "name": "미분",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u03-a01",
+              "name": "평균변화율",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u03-a02",
+              "name": "미분계수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u03-a03",
+              "name": "미분가능성",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u03-a04",
+              "name": "도함수",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u03-a05",
+              "name": "미분법",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-calculus1-u04",
+          "name": "도함수의 활용",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u04-a01",
+              "name": "접선",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a02",
+              "name": "증가와 감소",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a03",
+              "name": "극대와 극소",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a04",
+              "name": "그래프 추론",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a05",
+              "name": "최대·최소",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a06",
+              "name": "방정식의 실근",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a07",
+              "name": "부등식의 증명",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u04-a08",
+              "name": "속도와 가속도",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-calculus1-u05",
+          "name": "적분",
+          "order": 5,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u05-a01",
+              "name": "부정적분",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u05-a02",
+              "name": "적분상수",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u05-a03",
+              "name": "정적분",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u05-a04",
+              "name": "정적분의 성질",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u05-a05",
+              "name": "정적분으로 정의된 함수",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-calculus1-u06",
+          "name": "정적분의 활용",
+          "order": 6,
+          "areas": [
+            {
+              "id": "bm-h-calculus1-u06-a01",
+              "name": "곡선과 직선의 넓이",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u06-a02",
+              "name": "두 곡선 사이의 넓이",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u06-a03",
+              "name": "넓이의 관계",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u06-a04",
+              "name": "위치와 변위",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-calculus1-u06-a05",
+              "name": "이동거리",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bm-h-probability",
+      "name": "확률과 통계",
+      "status": "draft",
+      "curriculumVerified": false,
+      "textbookVerified": false,
+      "units": [
+        {
+          "id": "bm-h-probability-u01",
+          "name": "경우의 수",
+          "order": 1,
+          "areas": [
+            {
+              "id": "bm-h-probability-u01-a01",
+              "name": "원순열",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u01-a02",
+              "name": "중복순열",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u01-a03",
+              "name": "같은 것이 있는 순열",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u01-a04",
+              "name": "중복조합",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u01-a05",
+              "name": "이항정리",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u01-a06",
+              "name": "이항계수",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-probability-u02",
+          "name": "확률",
+          "order": 2,
+          "areas": [
+            {
+              "id": "bm-h-probability-u02-a01",
+              "name": "확률의 정의",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a02",
+              "name": "확률의 성질",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a03",
+              "name": "확률의 덧셈정리",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a04",
+              "name": "여사건",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a05",
+              "name": "조건부확률",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a06",
+              "name": "확률의 곱셈정리",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a07",
+              "name": "독립과 종속",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u02-a08",
+              "name": "독립시행",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-probability-u03",
+          "name": "확률분포",
+          "order": 3,
+          "areas": [
+            {
+              "id": "bm-h-probability-u03-a01",
+              "name": "확률변수",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a02",
+              "name": "이산확률분포",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a03",
+              "name": "기댓값",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a04",
+              "name": "분산과 표준편차",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a05",
+              "name": "확률변수의 변환",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a06",
+              "name": "이항분포",
+              "order": 6,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a07",
+              "name": "연속확률분포",
+              "order": 7,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a08",
+              "name": "정규분포",
+              "order": 8,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a09",
+              "name": "표준정규분포",
+              "order": 9,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u03-a10",
+              "name": "이항분포와 정규분포의 관계",
+              "order": 10,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        },
+        {
+          "id": "bm-h-probability-u04",
+          "name": "통계적 추정",
+          "order": 4,
+          "areas": [
+            {
+              "id": "bm-h-probability-u04-a01",
+              "name": "모집단과 표본",
+              "order": 1,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u04-a02",
+              "name": "표본평균의 분포",
+              "order": 2,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u04-a03",
+              "name": "모평균의 추정",
+              "order": 3,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u04-a04",
+              "name": "신뢰구간",
+              "order": 4,
+              "status": "draft",
+              "typeIds": []
+            },
+            {
+              "id": "bm-h-probability-u04-a05",
+              "name": "표본의 크기",
+              "order": 5,
+              "status": "draft",
+              "typeIds": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
