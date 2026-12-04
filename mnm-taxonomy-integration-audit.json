@@ -1,0 +1,212 @@
+{
+  "courses": [
+    {
+      "courseId": "E4-1",
+      "source": "mnm-e4-1-type-skill-review.json",
+      "sha256": "424f545ed2b218cc224921c4fcba48445984be24b57925d2fe4aab09d1863d18",
+      "types": 36,
+      "skills": 47,
+      "representatives": 36,
+      "issues": {}
+    },
+    {
+      "courseId": "E4-2",
+      "source": "mnm-e4-2-type-skill-review.json",
+      "sha256": "74175a1c5eaf9573b41b85eafcac0eac4b8bf0b9817e9016e3f021062d1c5868",
+      "types": 34,
+      "skills": 46,
+      "representatives": 34,
+      "issues": {
+        "duplicate_name_candidate": 1
+      }
+    },
+    {
+      "courseId": "E5-1",
+      "source": "mnm-e5-1-type-skill-review.json",
+      "sha256": "f9b5edaca78bad3c82d2c50ab9a3baad434517a6c3b65837f85dc7e13b7f56ae",
+      "types": 43,
+      "skills": 55,
+      "representatives": 43,
+      "issues": {
+        "duplicate_name_candidate": 1
+      }
+    },
+    {
+      "courseId": "E5-2",
+      "source": "mnm-e5-2-type-skill-review.json",
+      "sha256": "a6867cefe6caa17bf83ce1001151393174eb990a7a1b7bf1f8fe44973f3ca55e",
+      "types": 40,
+      "skills": 53,
+      "representatives": 40,
+      "issues": {}
+    },
+    {
+      "courseId": "E6-1",
+      "source": "mnm-e6-1-type-skill-review.json",
+      "sha256": "7bf4b5cdff940e961bf7708ec9180a7ba2f84239632cd656a0f5dfe93c130e20",
+      "types": 39,
+      "skills": 51,
+      "representatives": 39,
+      "issues": {
+        "duplicate_name_candidate": 1
+      }
+    },
+    {
+      "courseId": "E6-2",
+      "source": "mnm-e6-2-type-skill-review.json",
+      "sha256": "e378d8e8c428ea8c8f527d7ef9a5df947353547866d464b973bd4e3fa6fded47",
+      "types": 37,
+      "skills": 51,
+      "representatives": 37,
+      "issues": {}
+    },
+    {
+      "courseId": "H-ALG",
+      "source": "mnm-h-algebra-type-skill-review.json",
+      "sha256": "e6a7b75aafd2e70c39b1228558a46850828b7870d6d14eee77c7c0006eeda178",
+      "types": 75,
+      "skills": 66,
+      "representatives": 75,
+      "issues": {}
+    },
+    {
+      "courseId": "H-D1",
+      "source": "mnm-h-calculus1-type-skill-review.json",
+      "sha256": "a271fe14f29eff04711151e48f5c363f647965cc19336a749876b30105791f20",
+      "types": 124,
+      "skills": 93,
+      "representatives": 124,
+      "issues": {}
+    },
+    {
+      "courseId": "H-CM1",
+      "source": "mnm-h-common1-type-skill-review.json",
+      "sha256": "85b89e1c956028b2fce857286d3f7470ab525bf015279b0163aac379d08e31fc",
+      "types": 83,
+      "skills": 83,
+      "representatives": 83,
+      "issues": {}
+    },
+    {
+      "courseId": "H-CM2",
+      "source": "mnm-h-common2-type-skill-review.json",
+      "sha256": "2deafcde10616400ae673dcb9c43cc6508885a20643f8c5c65fd58caaee3f4b8",
+      "types": 85,
+      "skills": 80,
+      "representatives": 85,
+      "issues": {}
+    },
+    {
+      "courseId": "H-P",
+      "source": "mnm-h-probability-type-skill-review.json",
+      "sha256": "55c751ceb133abf8e406286a016a8415870226606768b0ed6423ec80692dfffc",
+      "types": 62,
+      "skills": 55,
+      "representatives": 62,
+      "issues": {}
+    },
+    {
+      "courseId": "M3-1",
+      "source": "mnm-m3-1-type-skill-review.json",
+      "sha256": "e71b1897c8460ca6e0ee77f3f440c82ee60634a65233cc101f270b03de45d01b",
+      "types": 89,
+      "skills": 71,
+      "representatives": 89,
+      "issues": {}
+    },
+    {
+      "courseId": "M3-2",
+      "source": "mnm-m3-2-type-skill-review.json",
+      "sha256": "b887b8c80228a124ec1b3754d137a7b8fa837083ac540d0a79b93fe10b66f052",
+      "types": 80,
+      "skills": 67,
+      "representatives": 80,
+      "issues": {
+        "bookmark_invalid": 1
+      }
+    },
+    {
+      "courseId": "M1-1",
+      "source": "mnm-m1-1-type-skill-138-items.json",
+      "sha256": "ccbfd404d0d24c0d1e7d68ce610e88cd010604e9efba15a9cded463291709813",
+      "types": 138,
+      "skills": 88,
+      "representatives": 138,
+      "issues": {
+        "duplicate_name_candidate": 1
+      }
+    },
+    {
+      "courseId": "M1-2",
+      "source": "mnm-m1-2-type-skill-102-items.json",
+      "sha256": "daba877bea5e8aede03d9fa7d86118fd4b170ac8fc586eb5d299fe74ddbf9b12",
+      "types": 102,
+      "skills": 73,
+      "representatives": 102,
+      "issues": {}
+    },
+    {
+      "courseId": "M2-1",
+      "source": "mnm-m2-1-type-skill-130-items.json",
+      "sha256": "aef67f7949472b844f9a7bc4e788d8d44a3c9d2e7dfd32f7fba4bc451f1cdcd0",
+      "types": 130,
+      "skills": 97,
+      "representatives": 130,
+      "issues": {}
+    },
+    {
+      "courseId": "M2-2",
+      "source": "mnm-m2-2-type-skill-117-items.json",
+      "sha256": "3be4b48a2f17094cf17c326bcf6c859f43f7f4c9bdb6824353699dbc6b52508e",
+      "types": 117,
+      "skills": 86,
+      "representatives": 117,
+      "issues": {}
+    }
+  ],
+  "totals": {
+    "types": 1314,
+    "skills": 1162,
+    "representatives": 1314
+  },
+  "issueCounts": {
+    "duplicate_name_candidate": 4,
+    "bookmark_invalid": 1
+  },
+  "issues": [
+    {
+      "courseId": "E4-2",
+      "kind": "duplicate_name_candidate",
+      "id": "빈칸 역산",
+      "detail": 2
+    },
+    {
+      "courseId": "E5-1",
+      "kind": "duplicate_name_candidate",
+      "id": "빈칸 역산",
+      "detail": 2
+    },
+    {
+      "courseId": "E6-1",
+      "kind": "duplicate_name_candidate",
+      "id": "단위량",
+      "detail": 2
+    },
+    {
+      "courseId": "M3-2",
+      "kind": "bookmark_invalid",
+      "id": "M3-2-NEW-STAT-02",
+      "detail": null
+    },
+    {
+      "courseId": "M1-1",
+      "kind": "duplicate_name_candidate",
+      "id": "그래프 위 점의 조건",
+      "detail": 2
+    }
+  ],
+  "limitations": [
+    "Structural audit only; mathematical correctness and curriculum coverage not verified.",
+    "Original IDs retained; no automatic merge or approval."
+  ]
+}

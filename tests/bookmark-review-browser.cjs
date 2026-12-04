@@ -10,7 +10,8 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname,'..');
 const storageKey = 'mnm-bookmark-areas-review-v1';
 const taxonomyKey = 'mnm-taxonomy-review-v2';
-const sourceFiles = new Set(['index.html','bookmark-areas.mjs','bookmark-print.mjs','bookmark-review.mjs','bookmark-review.css','mnm-bookmark-areas-v1.json']);
+const sourceFiles = new Set(['index.html','bookmark-areas.mjs','bookmark-print.mjs','bookmark-review.mjs','bookmark-review.css','mnm-bookmark-areas-v1.json',
+  'taxonomy-integration.css','taxonomy-integration.mjs','taxonomy-review.mjs','mnm-taxonomy-integrated-candidate.json','mnm-taxonomy-integration-audit.json']);
 const mime = {'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json'};
 let checks = 0;
 function pass(label) { console.log('PASS '+ ++checks + ' '+label); }
@@ -52,7 +53,7 @@ async function run() {
     const pageErrors = [];
     page.on('pageerror',error=>pageErrors.push(error.message));
     await page.goto(origin);
-    assert.equal(await page.getByText('저장된 TYPE·SKILL 검수 단원',{exact:false}).count(),1);
+    assert.equal(await page.locator('#taxonomy-review').getByText('저장된 TYPE·SKILL 검수 단원',{exact:false}).count(),1);
     await page.getByRole('link',{name:'책갈피 소분',exact:true}).click();
     await page.getByText(/17개 과정 · 479개 영역 · 승인 28개 · 검수 대기 451개/).waitFor();
     assert.equal(await page.locator('.bm-area').count(),28);
@@ -153,7 +154,7 @@ async function run() {
     await page.getByRole('link',{name:'TYPE·SKILL 검수',exact:true}).click();
     const bookmarkBefore = await page.evaluate(key=>localStorage.getItem(key),storageKey);
     await page.locator('#course').selectOption('M1-1');
-    await page.getByText('저장된 TYPE·SKILL 검수 단원',{exact:false}).waitFor();
+    await page.locator('#taxonomy-review').getByText('저장된 TYPE·SKILL 검수 단원',{exact:false}).waitFor();
     await page.getByRole('button',{name:'단원 추가',exact:true}).click({trial:true});
     page.once('dialog',confirmation=>confirmation.accept('TYPE·SKILL 회귀 검사용 단원'));
     await page.getByRole('button',{name:'단원 추가',exact:true}).click();

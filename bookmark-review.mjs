@@ -4,13 +4,17 @@ import {renderBookmarkSheets} from './bookmark-print.mjs';
 
 const taxonomy = document.getElementById('taxonomy-review');
 const panel = document.getElementById('bookmark-review');
+const integration = document.getElementById('integration-review');
 
 function selectReview() {
   const bookmarks = location.hash === '#bookmarks';
   panel.hidden = !bookmarks;
-  taxonomy.hidden = bookmarks;
+  const legacy = location.hash === '#taxonomy';
+  taxonomy.hidden = !legacy;
+  integration.hidden = bookmarks || legacy;
   document.getElementById('bookmark-menu').setAttribute('aria-current',bookmarks ? 'page' : 'false');
-  document.getElementById('taxonomy-menu').setAttribute('aria-current',bookmarks ? 'false' : 'page');
+  document.getElementById('taxonomy-menu').setAttribute('aria-current',legacy ? 'page' : 'false');
+  document.getElementById('integration-menu').setAttribute('aria-current',!bookmarks && !legacy ? 'page' : 'false');
   if (!bookmarks) document.getElementById('bm-close-print')?.click();
 }
 
@@ -160,6 +164,9 @@ async function loadBookmarks() {
     name.tabIndex = -1;
     text.append(name,element('span',area.status === 'approved' ? '승인' : '검수 대기','bm-pill bm-'+area.status),
       element('small',area.id));
+    const taxonomyLink=element('a','연결 TYPE 보기','bm-taxonomy-link');
+    taxonomyLink.href='#integration?area='+encodeURIComponent(area.id);
+    text.append(taxonomyLink);
     row.append(text);
     if (!locked) {
       const controls = element('div','','bm-row-actions');
