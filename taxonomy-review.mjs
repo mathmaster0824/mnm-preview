@@ -1,4 +1,4 @@
-import {applyReview, approvalProblem, approvedExport, bookmarkCourseId, emptyReview, openDataset,
+import {applyCandidateRepairs, applyReview, approvalProblem, approvedExport, bookmarkCourseId, emptyReview, openDataset,
   outstandingPrecision, restoreBackup, reviewBackup, reviewStorageKey, reviewView, stageNames} from './taxonomy-integration.mjs';
 import {bookmarkStorageKey, initialBookmarkCourses, readReviewBackup as readBookmarkBackup} from './bookmark-areas.mjs';
 import {precisionBookmarks, precisionChecks, precisionStorageKey, readPrecisionReview} from './taxonomy-precision.mjs';
@@ -16,7 +16,8 @@ const statuses={candidate:'검수 대기',approved:'승인',rejected:'반려'};
 const issueNames={duplicate_name_candidate:'중복 명칭 후보',bookmark_invalid:'책갈피 연결 오류'};
 const fieldNames={name:'명칭',skillIds:'연결 SKILL',unitId:'대단원 ID',conceptId:'개념 ID'};
 const actionNames={add:'추가',edit:'수정',delete:'삭제',merge:'병합',split:'분할',restore:'복구',approve:'승인',
-  reject:'반려',reopen:'검수 대기',verifyRepresentative:'대표 문항 검수',verifyBookmarks:'책갈피 연결 검수',confirmPrecision:'정밀 검수 지적 처리'};
+  reject:'반려',reopen:'검수 대기',verifyRepresentative:'대표 문항 검수',verifyBookmarks:'책갈피 연결 검수',confirmPrecision:'정밀 검수 지적 처리',
+  applyCandidateRepairs:'재검산 교정본 반영'};
 const namedKind=kind=>kind==='type'?'TYPE':'SKILL';
 
 async function fetchJSON(name){
@@ -44,6 +45,7 @@ async function start(){
         <button type="button" id="tx-export">승인된 분류 내보내기</button>
         <button type="button" id="tx-precision-import">정밀 검수 JSON 불러오기</button>
         <input id="tx-precision-file" type="file" accept=".json,application/json" hidden>
+        <button type="button" id="tx-repair" hidden>재검산 교정본 반영</button>
       </div>
     </section>
     <p id="tx-status" role="status" aria-live="polite"></p>
@@ -66,7 +68,7 @@ async function start(){
       <p>검사 보고서는 구조를 검사한 자료입니다. 문항의 수학적 정답과 교육과정 범위는 개별 검수가 필요합니다.</p>
     </details>
     <details id="tx-precision">
-      <summary>과정별 정밀 검수</summary><p id="tx-precision-count"></p><ul id="tx-precision-course"></ul>
+      <summary>과정별 정밀 검수</summary><p id="tx-precision-count"></p><ul id="tx-precision-course"></ul><ul id="tx-repair-skipped"></ul>
     </details>
     <details>
       <summary>기존 데이터와 비교</summary><p id="tx-diff"></p><ul id="tx-diff-items"></ul>
@@ -214,12 +216,17 @@ async function start(){
         ' / 후보 '+(Array.isArray(candidate)?candidate.join(', '):candidate)).join(' · '))));
     get('tx-audit-note').textContent='첨부 보고서 '+audit.issues.length+'건 · 중복 명칭 후보 '+audit.issueCounts.duplicate_name_candidate+
       '건 · 책갈피 연결 오류 '+audit.issueCounts.bookmark_invalid+'건';
-    const courseFindings=precision?.courses.find(row=>row.courseId===course.value)?.findings||[];
+    const courseEvidence=precision?.courses.find(row=>row.courseId===course.value);
+    const courseFindings=courseEvidence?.findings||[];
+    const countRepairs=precision?.courses.reduce((count,row)=>count+(row.repairs?.length||0),0)||0;
+    get('tx-repair').hidden=!countRepairs;
     const answers=courseFindings.filter(finding=>finding.check==='math'&&finding.kind==='type');
     const subjectCount=model.courses.get(course.value).source.types.length;
     get('tx-precision-count').textContent=precision?'대표 문항 '+subjectCount+'개 중 독립 풀이 일치 '+
       answers.filter(finding=>finding.status==='verified').length+'건 · 오류 확인 '+answers.filter(finding=>finding.status==='issue').length+
-      '건 · 판정 대기 '+(subjectCount-answers.filter(finding=>finding.status!=='pending').length)+'건':
+      '건 · 판정 대기 '+(subjectCount-answers.filter(finding=>finding.status!=='pending').length)+'건'+
+      (courseEvidence?.dispositions?.length?' · 교정 후 확인 '+courseEvidence.dispositions.filter(row=>row.verdict==='resolved').length+
+        '건 · 실물 자료 필요 '+courseEvidence.dispositions.filter(row=>row.verdict==='external_material').length+'건':''):
       '정밀 검수 JSON을 불러오면 과정별 진행률과 근거를 확인할 수 있습니다.';
     get('tx-precision-course').replaceChildren(...courseFindings.filter(finding=>finding.kind==='course')
       .map(finding=>el('li',precisionLine(finding))));
@@ -283,6 +290,8 @@ async function start(){
       content.append(el('strong',item.name),el('small',identities.join(' · ')));
       const badges=el('span',undefined,'tx-badges');
       badges.append(el('span',statuses[item.status],'tx-status-'+item.status));
+      if(item.scopeStatus==='supplement')badges.append(el('span','보충·확장'));
+      if(item.scopeStatus==='legacy_reference')badges.append(el('span','이전 기준'));
       if(item.stage||item.representativeQuestion?.levelCandidate)badges.append(el('span',item.stage||item.representativeQuestion.levelCandidate+' 후보'));
       for(const label of issuesFor(item))badges.append(el('span',label,'tx-warning'));
       content.append(badges);
@@ -342,6 +351,25 @@ async function start(){
     host.replaceChildren(save,...extra,button('닫기',()=>editor.close()));
     form.onsubmit=e=>{e.preventDefault();dialogRun(onSave);};
   }
+  function reviewDiagram(doc,diagram){
+    const image=doc.createElement('img');
+    image.alt=diagram.alt;
+    image.src='data:image/png;base64,'+diagram.pngBase64;
+    image.style.cssText='display:block;width:min(100%,480px);height:auto;margin:12px 0';
+    return image;
+  }
+  function printDiagram(item){
+    const popup=window.open('','_blank');
+    if(!popup)throw Error('그래프 미리보기 팝업을 허용하세요.');
+    const document=popup.document, question=item.representativeQuestion;
+    document.title='대표 문항 인쇄 미리보기';
+    const style=document.createElement('style');
+    style.textContent='@page{size:A4 portrait;margin:15mm}@media print{button{display:none}}body{font:16px sans-serif}';
+    const heading=document.createElement('h1'),prompt=document.createElement('p'),print=document.createElement('button');
+    heading.textContent=item.name;prompt.textContent=question.prompt;print.textContent='인쇄 / PDF 저장';
+    print.onclick=()=>popup.print();
+    document.head.append(style);document.body.append(heading,prompt,reviewDiagram(document,question.diagram),print);
+  }
   function open(item){
     editorRevision=stored;
     const itemKind=item?.kind||kind.value, courseId=item?.courseId||course.value;
@@ -361,6 +389,8 @@ async function start(){
       list.append(...findings.map(finding=>el('li',precisionLine(finding),finding.status==='issue'?'tx-warning':'')));
       context.append(el('h4','정밀 검수 근거'),list);
     }
+    const checkedRepair=item&&precision?.courses.find(row=>row.courseId===courseId)?.repairs?.find(row=>row.id===item.id);
+    if(checkedRepair)context.append(el('p','교정 근거 · '+checkedRepair.reason),el('p','재검증 · '+checkedRepair.validation));
     if(item?.confirmedBookmarkAreaIds?.length)context.append(el('p','기존 책갈피 검수에서 연결된 영역 '+item.confirmedBookmarkAreaIds.join(', ')));
     const entry=el('div',undefined,'tx-editor-fields');
     content.append(entry);
@@ -411,6 +441,10 @@ async function start(){
     if(itemKind==='type'){
       const question=item?.representativeQuestion||{};
       field(content,'대표 문항','prompt',question.prompt||'','textarea');
+      if(question.diagram){
+        content.append(reviewDiagram(document,question.diagram),button('대표 문항 그래프 인쇄 미리보기',()=>dialogRun(()=>printDiagram(item))));
+        content.append(el('p','그림을 포함한 대표 문항은 검수 화면에서 대조하거나 인쇄할 수 있습니다.','tx-muted'));
+      }
       field(content,'정답','answer',question.answer||'','textarea');
       field(content,'핵심 풀이','solutionCheck',question.solutionCheck||'','textarea');
       const isApproved=question.reviewStatus==='approved';
@@ -512,6 +546,15 @@ async function start(){
   get('tx-backup').onclick=()=>download('mnm-taxonomy-integrated-review.json',reviewBackup(state,legacyNow()));
   get('tx-export').onclick=()=>download('mnm-taxonomy-approved-transfer.json',approvedExport(model,view));
   get('tx-precision-import').onclick=()=>get('tx-precision-file').click();
+  get('tx-repair').onclick=()=>run(()=>{
+    const {state:next,accepted,skipped}=applyCandidateRepairs(model,state,view,precision);
+    if(accepted.length){
+      if(!confirm(accepted.length+'개를 검수 대기로 저장할까요? 기존 승인·반려·충돌 기록은 유지합니다.'))return;
+      write(next);
+    }
+    get('tx-repair-skipped').replaceChildren(...skipped.map(row=>el('li',row.id+' · '+row.reason)));
+    tell(accepted.length+'개를 교정 후보로 반영했습니다. · '+skipped.length+'개 유지');
+  });
   get('tx-precision-file').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
     if(!file)return;

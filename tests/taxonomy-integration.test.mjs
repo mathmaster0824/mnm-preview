@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {applyReview, approvedExport, approvalProblem, emptyReview, openDataset, restoreBackup,
+import {applyCandidateRepairs, applyReview, approvedExport, approvalProblem, emptyReview, openDataset, restoreBackup,
   reviewBackup, reviewView} from '../taxonomy-integration.mjs';
 import {readPrecisionReview} from '../taxonomy-precision.mjs';
 
@@ -132,4 +132,29 @@ test('정밀 근거를 읽어도 승인 기록은 유지하고 확인 근거가 
   const wrong=structuredClone(source);
   wrong.courses.find(row=>row.courseId==='M1-1').findings[0].id='nonexistent';
   assert.throws(()=>readPrecisionReview(wrong,model),/근거 또는 ID/);
+});
+
+test('검산 교정은 기존 승인과 수정 기록을 보존하고 새 ID와 후보의 수정만 적용한다',()=>{
+  const f=fixture();
+  f.action({action:'approve',id:type});
+  f.action({action:'edit',id:two,fields:{name:'원장이 이미 수정한 이름'}});
+  const newId='M1-1-R22-SKILL-TEST';
+  const entry=(id,kind,before,fields)=>({id,kind,courseId:'M1-1',before,fields,reason:'합성 교정',validation:'합성 확인'});
+  const pack={reviewId:'d'.repeat(64),courses:[{repairs:[
+    entry(type,'type',{name:model.records.get(type).name},{name:'기존 승인과 충돌'}),
+    entry(two,'skill',{name:model.records.get(two).name},{name:'기존 편집과 충돌'}),
+    entry(one,'skill',{}, {scopeStatus:'legacy_reference'}),
+    entry(newId,'skill',null,{name:'새 SKILL 후보'})
+  ]}]};
+  const current=applyCandidateRepairs(model,f.getState(),f.current(),pack);
+  assert.deepEqual(current.accepted,[newId,one]);
+  assert.deepEqual(current.skipped.map(row=>row.id).sort(),[type,two].sort());
+  assert.equal(current.state.edits[type].status,'approved');
+  assert.equal(current.state.edits[two].name,'원장이 이미 수정한 이름');
+  assert.equal(current.state.added[newId].status,'candidate');
+  const view=reviewView(model,current.state,null,bookmarks.courses);
+  assert.match(approvalProblem(view.byId.get(one),view),/정규 진단/);
+  assert.equal(approvedExport(model,view).records.find(row=>row.id===newId),undefined);
+  assert.deepEqual(applyCandidateRepairs(model,current.state,view,pack).accepted,[]);
+  assert.equal(restoreBackup(reviewBackup(current.state,null),model).state.history.at(-1).sourceReviewId,pack.reviewId);
 });

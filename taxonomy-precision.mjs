@@ -3,6 +3,24 @@ export const precisionStorageKey='mnm-taxonomy-precision-evidence-v1';
 export const precisionChecks={math:'독립 풀이·조건',alignment:'TYPE·SKILL 적합성',curriculum:'교육과정',
   duplicate:'중복',bookmark:'책갈피',prerequisite:'선수학습',stage:'학습 단계',coverage:'분류 누락'};
 
+const validRepairId=id=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,139}$/.test(id);
+
+function readRepairs(value,courseId,model){
+  if(value===undefined)return [];
+  if(!Array.isArray(value))throw Error('검산 교정본의 수정 이력을 확인하세요.');
+  const used=new Set();
+  return value.map(entry=>{
+    const {id,kind,before,fields,reason,validation}=entry||{};
+    const subject=model.records.get(id);
+    if(!validRepairId(id)||used.has(id)||!['type','skill'].includes(kind)||
+      !fields||typeof fields!=='object'||Array.isArray(fields)||!Object.keys(fields).length||
+      (before===null?Boolean(subject):!subject||subject.kind!==kind||subject.courseId!==courseId||!before||typeof before!=='object'||Array.isArray(before))||
+      !boundedText(reason,4000)||!boundedText(validation,6000))throw Error('교정본의 원본 ID 또는 재검증 근거를 확인하세요. '+id);
+    used.add(id);
+    return {id,courseId,kind,before,fields,reason,validation};
+  });
+}
+
 function boundedText(value,limit){
   return typeof value==='string'&&value.trim().length>0&&value.length<=limit;
 }
@@ -69,7 +87,14 @@ export function readPrecisionReview(input,model){
       corrected.add(id);
       return {id,from:Object.fromEntries(keys.map(key=>[key,from[key]])),fields:Object.fromEntries(keys.map(key=>[key,fields[key]]))};
     });
-    courses.push({courseId:row.courseId,findings,corrections});
+    const dispositions=(row.dispositions||[]).map(entry=>{
+      const {id,check,verdict,reason,validation,material}=entry||{};
+      if(!seen.has(id+':'+check)||!['resolved','external_material','unresolved'].includes(verdict)||
+        (verdict!=='unresolved'&&(!boundedText(reason,4000)||!boundedText(validation,6000)))||
+        (verdict==='external_material'&&!boundedText(material,3000)))throw Error('정밀 검수 처리 근거를 확인하세요. '+id);
+      return {id,check,verdict,reason,validation,material};
+    });
+    courses.push({courseId:row.courseId,findings,corrections,repairs:readRepairs(row.repairs,row.courseId,model),dispositions});
   }
   return {dataset:input.dataset,schemaVersion:1,productionApproved:false,sourceRevision:input.sourceRevision,reviewId:input.reviewId,courses,
     bookmarkReference:readBookmarkReference(input.bookmarkReference,model)};

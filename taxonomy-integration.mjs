@@ -5,7 +5,7 @@ export const stageNames = ['개념', '유형', '심화'];
 const statusNames = ['candidate', 'approved', 'rejected'];
 const idPattern = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,139}$/;
 const reviewFields = ['name','unitId','conceptId','status','stage','bookmarkAreaIds','skillIds','coreSkillIds','supportSkillIds',
-  'prerequisiteTypeIds','prerequisiteSkillIds','representativeQuestion','reviewedBookmarkAreaIds'];
+  'prerequisiteTypeIds','prerequisiteSkillIds','representativeQuestion','reviewedBookmarkAreaIds','scopeStatus'];
 const legacyFields = ['name','unitId','conceptId','status','skillIds'];
 const links = ['skillIds','coreSkillIds','supportSkillIds','prerequisiteSkillIds','prerequisiteTypeIds'];
 const highCourses = {'H-ALG':'bm-h-algebra','H-D1':'bm-h-calculus1','H-CM1':'bm-h-common1','H-CM2':'bm-h-common2','H-P':'bm-h-probability'};
@@ -19,13 +19,16 @@ const pick = (value,keys) => Object.fromEntries(keys.filter(key=>Object.hasOwn(v
 
 function representative(value){
   return plain(value) && ['prompt','answer','solutionCheck'].every(k=>text(value[k],8000)) &&
-    text(value.reviewStatus,100,false) && (value.levelCandidate===undefined || text(value.levelCandidate,100));
+    text(value.reviewStatus,100,false) && (value.levelCandidate===undefined || text(value.levelCandidate,100))&&
+    (value.diagram===undefined||plain(value.diagram)&&text(value.diagram.alt,500,false)&&
+      text(value.diagram.pngBase64,100000,false)&&/^iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(value.diagram.pngBase64));
 }
 function assertRecordFields(fields,kind){
   if(!plain(fields)||Object.keys(fields).some(k=>!reviewFields.includes(k))) throw Error('검수 항목 필드를 확인하세요.');
   for(const [key,value] of Object.entries(fields)){
     if(key==='name'&&text(value,240,false) || key==='status'&&statusNames.includes(value) ||
       key==='stage'&&['',...stageNames].includes(value) ||
+      key==='scopeStatus'&&['standard','supplement','legacy_reference'].includes(value) ||
       ['unitId','conceptId'].includes(key)&&kind==='type'&&validId(value) ||
       [...links,'bookmarkAreaIds','reviewedBookmarkAreaIds'].includes(key)&&validIds(value) ||
       key==='representativeQuestion'&&kind==='type'&&representative(value)) continue;
@@ -218,7 +221,10 @@ export function reviewView(model,state,legacy,bookmarkCourses,precision=null){
   const precisionDecisions=new Map(state.history.filter(row=>row.action==='confirmPrecision')
     .map(row=>[row.ids[0],row.precision]));
   return {records,active,byId:new Map(active.map(item=>[item.id,item])),areas,units,concepts,comparison,resolve,
-    precisionId:precision?.reviewId,precisionFindings:precisionIndex(precision),precisionDecisions};
+    precisionId:precision?.reviewId,precisionFindings:precisionIndex(precision),precisionDecisions,
+    precisionRepairs:new Map((precision?.courses||[]).flatMap(row=>(row.repairs||[]).map(repair=>[repair.id,repair.fields]))),
+    precisionResolved:new Set((precision?.courses||[]).flatMap(row=>(row.dispositions||[])
+      .filter(decision=>decision.verdict==='resolved').map(decision=>decision.id+':'+decision.check)))};
 }
 
 export function validateReview(value,model){
@@ -260,7 +266,7 @@ export function validateReview(value,model){
   for(const entry of value.history.filter(row=>row.action==='confirmPrecision')){
     const decision=entry.precision;
     if(entry.ids.length!==1||!plain(decision)||!/^[a-f0-9]{64}$/.test(decision.reviewId)||
-      !text(decision.note,500,false)||!text(decision.record,35000,false))throw Error('정밀 검수 확인 기록을 확인하세요.');
+      !text(decision.note,500,false)||!text(decision.record,150000,false))throw Error('정밀 검수 확인 기록을 확인하세요.');
   }
   return value;
 }
@@ -290,21 +296,70 @@ function checkConnections(item,view){
 
 function precisionSnapshot(item){
   return JSON.stringify({...pick(item,['name','unitId','conceptId','stage',...links,'bookmarkAreaIds']),
-    question:pick(item.representativeQuestion||{},['prompt','answer','solutionCheck'])});
+    question:pick(item.representativeQuestion||{},['prompt','answer','solutionCheck','diagram'])});
 }
 
 export function outstandingPrecision(item,view){
-  const issues=(view.precisionFindings.get(item.id)||[]).filter(finding=>finding.status==='issue');
+  const repaired=view.precisionRepairs.get(item.id);
+  const matches=repaired&&Object.entries(repaired).every(([key,value])=>
+    same(repairComparable(key,item[key]),repairComparable(key,value)));
+  const issues=(view.precisionFindings.get(item.id)||[]).filter(finding=>finding.status==='issue'&&
+    (!matches||!view.precisionResolved.has(item.id+':'+finding.check)));
   if(!issues.length)return [];
   const saved=view.precisionDecisions.get(item.id);
   return saved?.reviewId===view.precisionId&&saved.record===precisionSnapshot(item)?[]:issues;
 }
 
 export function approvalProblem(item,view){
+  if(['supplement','legacy_reference'].includes(item.scopeStatus))return '정규 진단에서 제외된 분류입니다.';
   if(item.unresolvedIds?.length)return '삭제되었거나 없는 TYPE·SKILL 연결을 수정하세요.';
   if(item.kind==='type'&&!item.bookmarkAreaIds.length)return '책갈피 영역을 연결한 뒤 승인하세요.';
   if(outstandingPrecision(item,view).length)return '정밀 검수 지적을 검토하고 처리 근거를 기록하세요.';
   try{checkConnections(item,view);return '';}catch(error){return error.message;}
+}
+
+function repairComparable(field,value){
+  return field==='representativeQuestion'&&value?pick(value,['prompt','answer','solutionCheck','levelCandidate','diagram']):value;
+}
+
+export function applyCandidateRepairs(model,state,view,pack){
+  const next=structuredClone(state), accepted=[], skipped=[], byId=new Map(view.byId), originalEdits={};
+  const list=(pack?.courses||[]).flatMap(course=>course.repairs||[]).slice().sort((a,b)=>
+    Number(b.before===null)-Number(a.before===null)||(a.kind===b.kind?0:a.kind==='skill'?-1:1));
+  for(const change of list){
+    const {id,kind,courseId,before,fields}=change, original=model.records.get(id), current=byId.get(id);
+    if(before===null&&view.records.has(id)||before!==null&&(!current||current.status!=='candidate')){
+      skipped.push({id,reason:'기존 승인·반려·보관 또는 작성 기록을 유지했습니다.'});
+      continue;
+    }
+    try{
+      if(Object.keys(fields).some(key=>['status','reviewedBookmarkAreaIds'].includes(key)))throw Error('승인 상태를 교정 데이터로 변경할 수 없습니다.');
+      const patch=structuredClone(fields);
+      assertRecordFields(patch,kind);
+      if(before!==null){
+        const matches=(record,value,key)=>same(repairComparable(key,record[key]),repairComparable(key,value[key]));
+        if(Object.keys(fields).some(key=>!matches(original,before,key)))throw Error('원본 필드가 교정 기준과 다릅니다.');
+        if(Object.keys(fields).every(key=>matches(current,fields,key))){
+          skipped.push({id,reason:'같은 교정이 반영되어 있습니다.'});continue;
+        }
+        if(Object.keys(fields).some(key=>!matches(current,before,key)))throw Error('기존 편집과 충돌합니다.');
+      }
+      if(patch.representativeQuestion)patch.representativeQuestion={...(current?.representativeQuestion||{}),
+        ...patch.representativeQuestion,reviewStatus:'pending_director_review'};
+      if(patch.bookmarkAreaIds&&before!==null)patch.reviewedBookmarkAreaIds=[];
+      const updated={...current,...patch,id,courseId,kind,status:'candidate'};
+      if(!updated.name)throw Error('추가할 명칭을 확인하세요.');
+      checkConnections(updated,{...view,byId});
+      byId.set(id,updated);
+      if(before===null)next.added[id]=updated;
+      else next.edits[id]={...next.edits[id],...patch,status:'candidate'};
+      originalEdits[id]=current?pick(current,Object.keys(fields)):{added:false};
+      accepted.push(id);
+    }catch(error){skipped.push({id,reason:error.message});}
+  }
+  if(accepted.length)next.history.push({action:'applyCandidateRepairs',ids:accepted,at:new Date().toISOString(),before:originalEdits,
+    sourceReviewId:pack.reviewId});
+  return {state:validateReview(next,model),accepted,skipped};
 }
 
 export function applyReview(model,state,view,command,{idFactory=()=>crypto.randomUUID(),now=()=>new Date().toISOString()}={}){
@@ -437,7 +492,7 @@ export function approvedExport(model,view){
     if(item.kind==='type'){
       const checked=new Set([...item.confirmedBookmarkAreaIds,...item.reviewedBookmarkAreaIds]);
       fields.bookmarkAreaIds=item.bookmarkAreaIds.filter(id=>checked.has(id)&&view.areas.get(id)?.status==='approved');
-      if(item.representativeQuestion?.reviewStatus==='approved')
+      if(item.representativeQuestion?.reviewStatus==='approved'&&!item.representativeQuestion.diagram)
         fields.representativeQuestion=item.representativeQuestion;
     }
     return fields;

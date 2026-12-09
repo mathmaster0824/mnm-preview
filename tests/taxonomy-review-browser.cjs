@@ -235,6 +235,37 @@ async function run(){
       assert.deepEqual(errors,[]);
       pass('실제 17과정 근거 불러오기, 원본 ID와 승인 기록 보존, 수정안 명시 저장·지적 처리 및 재접속');
     }
+    if(process.env.MNM_R22_FIXTURE){
+      const baseline=await download('통합 검수 JSON 백업');
+      const artifact=JSON.parse(await readFile(process.env.MNM_R22_FIXTURE,'utf8'));
+      await panel.locator('#tx-precision-file').setInputFiles(process.env.MNM_R22_FIXTURE);
+      await panel.getByText('17개 과정의 정밀 검수 근거를 불러왔습니다.').waitFor();
+      assert.deepEqual((await download('통합 검수 JSON 백업')).state,baseline.state);
+      await accepted(()=>panel.getByRole('button',{name:'재검산 교정본 반영',exact:true}).click());
+      await panel.getByRole('status').filter({hasText:/[1-9]\d*개를 교정 후보로 반영/}).waitFor();
+      const state=(await download('통합 검수 JSON 백업')).state;
+      const firstRepair=artifact.courses.flatMap(course=>course.repairs).find(row=>row.fields.representativeQuestion&&state.edits[row.id]);
+      assert.deepEqual(state.edits[first],baseline.state.edits[first]);
+      assert.equal(state.history.at(-1).action,'applyCandidateRepairs');
+      assert.equal(state.edits[firstRepair.id].representativeQuestion.prompt,firstRepair.fields.representativeQuestion.prompt);
+      assert.equal(state.edits[firstRepair.id].representativeQuestion.reviewStatus,'pending_director_review');
+      await page.reload();
+      assert.equal((await download('통합 검수 JSON 백업')).state.edits[firstRepair.id].status,'candidate');
+      await filter.selectOption('H-D1');
+      await browse('H-D1-DRAFT-U01-C01-EXT002');
+      await editor.locator('img').waitFor();
+      const [popup]=await Promise.all([page.waitForEvent('popup'),
+        editor.getByRole('button',{name:'대표 문항 그래프 인쇄 미리보기'}).click()]);
+      await popup.getByRole('button',{name:'인쇄 / PDF 저장'}).waitFor();
+      await popup.getByRole('img').evaluate(image=>image.decode());
+      assert.ok((await popup.pdf({preferCSSPageSize:true})).length>15000);
+      assert.equal(await popup.getByText('극한값 3, 함숫값 5',{exact:true}).count(),0);
+      await popup.close();
+      await editor.getByRole('button',{name:'닫기',exact:true}).click();
+      assert.deepEqual(await readStored(),original);
+      assert.deepEqual(errors,[]);
+      pass('실제 r22 교정본 일괄 반영, 기존 승인·편집·저장 키 유지, 수정 문항 검수 대기 및 그래프 A4 인쇄');
+    }
     console.log('TOTAL '+checks+' '+(live?'deployed':'local'));
   }finally{
     await browser.close();
