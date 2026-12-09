@@ -1,5 +1,5 @@
 import {applyCandidateRepairs, applyReview, approvalProblem, approvedExport, bookmarkCourseId, emptyReview, openDataset,
-  outstandingPrecision, restoreBackup, reviewBackup, reviewStorageKey, reviewView, stageNames} from './taxonomy-integration.mjs';
+  outstandingPrecision, restoreBackup, reviewBackup, reviewStorageKey, reviewView, stageNames} from './taxonomy-integration.mjs?v=r22';
 import {bookmarkStorageKey, initialBookmarkCourses, readReviewBackup as readBookmarkBackup} from './bookmark-areas.mjs';
 import {precisionBookmarks, precisionChecks, precisionStorageKey, readPrecisionReview} from './taxonomy-precision.mjs';
 
@@ -47,6 +47,7 @@ async function start(){
         <input id="tx-precision-file" type="file" accept=".json,application/json" hidden>
         <button type="button" id="tx-repair" hidden>재검산 교정본 반영</button>
       </div>
+      <p id="tx-precision-storage"></p>
     </section>
     <p id="tx-status" role="status" aria-live="polite"></p>
     <section aria-labelledby="tx-filter-title">
@@ -220,6 +221,9 @@ async function start(){
     const courseFindings=courseEvidence?.findings||[];
     const countRepairs=precision?.courses.reduce((count,row)=>count+(row.repairs?.length||0),0)||0;
     get('tx-repair').hidden=!countRepairs;
+    get('tx-precision-storage').textContent=countRepairs
+      ? '이 브라우저에 저장된 교정본 · '+precision.courses.length+'개 과정'
+      : '통합 교정본을 처음 사용할 때 정밀 검수 JSON을 불러오세요. 같은 브라우저에서는 다시 불러올 필요가 없습니다.';
     const answers=courseFindings.filter(finding=>finding.check==='math'&&finding.kind==='type');
     const subjectCount=model.courses.get(course.value).source.types.length;
     get('tx-precision-count').textContent=precision?'대표 문항 '+subjectCount+'개 중 독립 풀이 일치 '+

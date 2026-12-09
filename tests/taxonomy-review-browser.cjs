@@ -240,6 +240,7 @@ async function run(){
       const artifact=JSON.parse(await readFile(process.env.MNM_R22_FIXTURE,'utf8'));
       await panel.locator('#tx-precision-file').setInputFiles(process.env.MNM_R22_FIXTURE);
       await panel.getByText('17개 과정의 정밀 검수 근거를 불러왔습니다.').waitFor();
+      await panel.getByText('이 브라우저에 저장된 교정본 · 17개 과정',{exact:true}).waitFor();
       assert.deepEqual((await download('통합 검수 JSON 백업')).state,baseline.state);
       await accepted(()=>panel.getByRole('button',{name:'재검산 교정본 반영',exact:true}).click());
       await panel.getByRole('status').filter({hasText:/[1-9]\d*개를 교정 후보로 반영/}).waitFor();
@@ -250,6 +251,7 @@ async function run(){
       assert.equal(state.edits[firstRepair.id].representativeQuestion.prompt,firstRepair.fields.representativeQuestion.prompt);
       assert.equal(state.edits[firstRepair.id].representativeQuestion.reviewStatus,'pending_director_review');
       await page.reload();
+      await panel.getByText('이 브라우저에 저장된 교정본 · 17개 과정',{exact:true}).waitFor();
       assert.equal((await download('통합 검수 JSON 백업')).state.edits[firstRepair.id].status,'candidate');
       await filter.selectOption('H-D1');
       await browse('H-D1-DRAFT-U01-C01-EXT002');
