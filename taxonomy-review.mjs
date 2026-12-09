@@ -1,6 +1,7 @@
 import {applyReview, approvalProblem, approvedExport, bookmarkCourseId, emptyReview, openDataset,
-  restoreBackup, reviewBackup, reviewStorageKey, reviewView, stageNames} from './taxonomy-integration.mjs';
+  outstandingPrecision, restoreBackup, reviewBackup, reviewStorageKey, reviewView, stageNames} from './taxonomy-integration.mjs';
 import {bookmarkStorageKey, initialBookmarkCourses, readReviewBackup as readBookmarkBackup} from './bookmark-areas.mjs';
+import {precisionBookmarks, precisionChecks, precisionStorageKey, readPrecisionReview} from './taxonomy-precision.mjs';
 
 const root=document.getElementById('integration-review');
 const get=id=>document.getElementById(id);
@@ -15,7 +16,7 @@ const statuses={candidate:'검수 대기',approved:'승인',rejected:'반려'};
 const issueNames={duplicate_name_candidate:'중복 명칭 후보',bookmark_invalid:'책갈피 연결 오류'};
 const fieldNames={name:'명칭',skillIds:'연결 SKILL',unitId:'대단원 ID',conceptId:'개념 ID'};
 const actionNames={add:'추가',edit:'수정',delete:'삭제',merge:'병합',split:'분할',restore:'복구',approve:'승인',
-  reject:'반려',reopen:'검수 대기',verifyRepresentative:'대표 문항 검수',verifyBookmarks:'책갈피 연결 검수'};
+  reject:'반려',reopen:'검수 대기',verifyRepresentative:'대표 문항 검수',verifyBookmarks:'책갈피 연결 검수',confirmPrecision:'정밀 검수 지적 처리'};
 const namedKind=kind=>kind==='type'?'TYPE':'SKILL';
 
 async function fetchJSON(name){
@@ -41,6 +42,8 @@ async function start(){
         <input id="tx-file" type="file" accept=".json,application/json" hidden>
         <button type="button" id="tx-undo-import">불러오기 전으로 복구</button>
         <button type="button" id="tx-export">승인된 분류 내보내기</button>
+        <button type="button" id="tx-precision-import">정밀 검수 JSON 불러오기</button>
+        <input id="tx-precision-file" type="file" accept=".json,application/json" hidden>
       </div>
     </section>
     <p id="tx-status" role="status" aria-live="polite"></p>
@@ -53,7 +56,7 @@ async function start(){
         <label>분류<select id="tx-kind"><option value="type">TYPE</option><option value="skill">SKILL</option></select></label>
         <label>학습 단계<select id="tx-stage"><option value="">전체 단계</option><option>개념</option><option>유형</option><option>심화</option></select></label>
         <label>검수 상태<select id="tx-filter-state"><option value="">전체 상태</option><option value="candidate">검수 대기</option><option value="approved">승인</option><option value="rejected">반려</option></select></label>
-        <label>확인 필요<select id="tx-issue-filter"><option value="">전체 항목</option><option value="audit">검사 보고서</option><option value="conflict">기존 데이터 차이</option><option value="broken">연결 수정 필요</option></select></label>
+        <label>확인 필요<select id="tx-issue-filter"><option value="">전체 항목</option><option value="audit">검사 보고서</option><option value="conflict">기존 데이터 차이</option><option value="broken">연결 수정 필요</option><option value="precision">정밀 검수 미해결</option></select></label>
         <label>검색<input id="tx-query" type="search" placeholder="명칭 · 고유 ID · 문항"></label>
       </div>
       <p id="tx-progress"></p><progress id="tx-progress-bar" max="100" aria-label="선택 범위 검수 진행률"></progress>
@@ -61,6 +64,9 @@ async function start(){
     <details id="tx-audit">
       <summary>첨부 검사 보고서</summary><p id="tx-audit-note"></p><ul id="tx-issues"></ul>
       <p>검사 보고서는 구조를 검사한 자료입니다. 문항의 수학적 정답과 교육과정 범위는 개별 검수가 필요합니다.</p>
+    </details>
+    <details id="tx-precision">
+      <summary>과정별 정밀 검수</summary><p id="tx-precision-count"></p><ul id="tx-precision-course"></ul>
     </details>
     <details>
       <summary>기존 데이터와 비교</summary><p id="tx-diff"></p><ul id="tx-diff-items"></ul>
@@ -88,6 +94,7 @@ async function start(){
     </dialog>`;
 
   let state=emptyReview(model), prior=null, backupLegacy=null, stored=null, storageBroken=false;
+  let precision=null, storedPrecision=null;
   let view, list=[], page=0, editorRevision;
   const selected=new Set(), pageSize=20;
   const course=get('tx-course'), unit=get('tx-unit'), area=get('tx-area'), kind=get('tx-kind'), query=get('tx-query');
@@ -108,11 +115,12 @@ async function start(){
     node.classList.toggle('tx-error',error);
   };
   function storedBookmarks(){
+    let local=null;
     try{
       const parsed=JSON.parse(localStorage.getItem(bookmarkStorageKey));
-      if(parsed?.current)return readBookmarkBackup(parsed.current,bookmarks);
+      if(parsed?.current)local=readBookmarkBackup(parsed.current,bookmarks);
     }catch{/* The bookmark editor reports corrupt storage using its own controls. */}
-    return initialBookmarkCourses(bookmarks);
+    return precisionBookmarks(precision?.bookmarkReference,local,initialBookmarkCourses(bookmarks));
   }
   const legacyNow=()=>{
     const local=window.mnmLegacyTaxonomy();
@@ -138,6 +146,12 @@ async function start(){
       tell('통합 검수 저장본을 읽지 못했습니다. 백업 파일을 불러와 복구하세요.',true);
     }
     refresh();
+  }
+  function restorePrecision(){
+    try{
+      storedPrecision=localStorage.getItem(precisionStorageKey);
+      precision=storedPrecision?readPrecisionReview(JSON.parse(storedPrecision),model):null;
+    }catch(error){tell('정밀 검수 근거를 읽지 못했습니다. 검수 JSON을 다시 불러오세요.',true);}
   }
   function write(next,{before=prior,legacy=backupLegacy,allowRecovery=false}={}){
     if(storageBroken&&!allowRecovery)throw Error('저장본은 그대로 보존했습니다. 유효한 백업을 불러오세요.');
@@ -166,6 +180,7 @@ async function start(){
     const out=auditFor(item).map(issue=>issueNames[issue.kind]||issue.kind);
     if(view.comparison.conflicts.has(item.id))out.push('기존 값 차이');
     if(item.unresolvedIds.length)out.push('연결 수정 필요');
+    if(outstandingPrecision(item,view).length)out.push('정밀 검수 미해결');
     return out;
   }
   function changeOptions(){
@@ -178,7 +193,7 @@ async function start(){
     area.value=[...area.options].some(o=>o.value===areaValue)?areaValue:'';
   }
   function refresh(){
-    view=reviewView(model,state,legacyNow(),storedBookmarks());
+    view=reviewView(model,state,legacyNow(),storedBookmarks(),precision);
     changeOptions();
     const {totals,linkedAreas}=model;
     get('tx-total').textContent=model.courses.size+'개 과정 · TYPE '+totals.types.toLocaleString()+'개 · SKILL '+
@@ -199,6 +214,15 @@ async function start(){
         ' / 후보 '+(Array.isArray(candidate)?candidate.join(', '):candidate)).join(' · '))));
     get('tx-audit-note').textContent='첨부 보고서 '+audit.issues.length+'건 · 중복 명칭 후보 '+audit.issueCounts.duplicate_name_candidate+
       '건 · 책갈피 연결 오류 '+audit.issueCounts.bookmark_invalid+'건';
+    const courseFindings=precision?.courses.find(row=>row.courseId===course.value)?.findings||[];
+    const answers=courseFindings.filter(finding=>finding.check==='math'&&finding.kind==='type');
+    const subjectCount=model.courses.get(course.value).source.types.length;
+    get('tx-precision-count').textContent=precision?'대표 문항 '+subjectCount+'개 중 독립 풀이 일치 '+
+      answers.filter(finding=>finding.status==='verified').length+'건 · 오류 확인 '+answers.filter(finding=>finding.status==='issue').length+
+      '건 · 판정 대기 '+(subjectCount-answers.filter(finding=>finding.status!=='pending').length)+'건':
+      '정밀 검수 JSON을 불러오면 과정별 진행률과 근거를 확인할 수 있습니다.';
+    get('tx-precision-course').replaceChildren(...courseFindings.filter(finding=>finding.kind==='course')
+      .map(finding=>el('li',precisionLine(finding))));
     get('tx-issues').replaceChildren(...audit.issues.map(issue=>{
       const row=el('li');
       row.append(el('span',model.courses.get(issue.courseId)?.name+' · '+(issueNames[issue.kind]||issue.kind)+' · '+issue.id+' '),
@@ -220,7 +244,8 @@ async function start(){
     }));
     get('tx-history-title').textContent='수정 이력 '+state.history.length+'건';
     get('tx-history').replaceChildren(...state.history.slice(-50).reverse().map(record=>
-      el('li',new Date(record.at).toLocaleString('ko-KR')+' · '+(actionNames[record.action]||record.action)+' · '+record.ids.join(', '))));
+      el('li',new Date(record.at).toLocaleString('ko-KR')+' · '+(actionNames[record.action]||record.action)+' · '+record.ids.join(', ')+
+        (record.precision?' · '+record.precision.note:''))));
     renderList();
   }
   function reset(){page=0;selected.clear();refresh();}
@@ -234,6 +259,7 @@ async function start(){
       item.kind==='skill'&&((item.courseId===course.value&&!unit.value&&!area.value)||skillScope.has(item.id))))
       .filter(item=>(!stateFilter||item.status===stateFilter)&&(!stage||(item.stage||item.representativeQuestion?.levelCandidate)===stage)&&
       (!error||error==='audit'&&auditFor(item).length||error==='conflict'&&view.comparison.conflicts.has(item.id)||
+        error==='precision'&&outstandingPrecision(item,view).length||
         error==='broken'&&(item.unresolvedIds.length||item.kind==='type'&&!item.bookmarkAreaIds.length||
           item.bookmarkAreaIds?.some(id=>!view.areas.has(id)||view.areas.get(id).archived)))&&
       (!q||[item.id,item.name,item.representativeQuestion?.prompt].some(s=>s?.toLowerCase().includes(q))));
@@ -280,6 +306,8 @@ async function start(){
     return node;
   };
   const run=fn=>{try{fn();}catch(error){tell(error.message,true);}};
+  const precisionLine=finding=>precisionChecks[finding.check]+' · '+({verified:'일치',issue:'지적',pending:'보류'}[finding.status])+
+    ' · '+finding.evidence+(finding.suggestion?' · 수정 제안 '+finding.suggestion:'');
   const showError=err=>{get('tx-error').textContent=err.message;};
   const dialogRun=fn=>{
     try{
@@ -291,8 +319,8 @@ async function start(){
     const pending=targets.filter(item=>item.status!=='approved');
     const allowed=pending.filter(item=>!approvalProblem(item,view));
     const excluded=pending.length-allowed.length;
-    if(!allowed.length){tell(pending.length?'연결을 먼저 확인해야 하는 항목만 선택했습니다.':'새로 승인할 항목이 없습니다.',true);return;}
-    if(!confirm(allowed.length+'개 분류를 승인할까요?'+(excluded?' 연결 확인이 필요한 '+excluded+'개는 보류합니다.':'')) )return;
+    if(!allowed.length){tell(pending.length?'연결 또는 정밀 검수 지적을 먼저 확인하세요.':'새로 승인할 항목이 없습니다.',true);return;}
+    if(!confirm(allowed.length+'개 분류를 승인할까요?'+(excluded?' 검수가 필요한 '+excluded+'개는 보류합니다.':'')))return;
     commit({action:'approve',ids:allowed.map(item=>item.id)},allowed.length+'개 승인'+(excluded?' · '+excluded+'개 보류':''));
     selected.clear();renderList();
   }
@@ -327,6 +355,12 @@ async function start(){
     if(item?.unresolvedIds.length)context.append(el('p','현재 연결을 확인할 ID '+item.unresolvedIds.join(', '),'tx-warning'));
     if(item?.legacySkillIds?.length)context.append(el('p','원본의 이전 SKILL ID '+item.legacySkillIds.join(', '),'tx-muted'));
     for(const label of item?auditFor(item):[])context.append(el('p',(issueNames[label.kind]||label.kind)+' · '+label.id,'tx-warning'));
+    const findings=item?view.precisionFindings.get(item.id)||[]:[];
+    if(findings.length){
+      const list=el('ul');
+      list.append(...findings.map(finding=>el('li',precisionLine(finding),finding.status==='issue'?'tx-warning':'')));
+      context.append(el('h4','정밀 검수 근거'),list);
+    }
     if(item?.confirmedBookmarkAreaIds?.length)context.append(el('p','기존 책갈피 검수에서 연결된 영역 '+item.confirmedBookmarkAreaIds.join(', ')));
     const entry=el('div',undefined,'tx-editor-fields');
     content.append(entry);
@@ -385,6 +419,14 @@ async function start(){
     }
     const extra=[], verified=item?.representativeQuestion?.reviewStatus==='approved';
     if(item){
+      if(outstandingPrecision(item,view).length){
+        const note=field(content,'검수 지적 처리 근거','precisionNote','','textarea');
+        note.maxLength=500;
+        extra.push(button('저장된 항목의 지적 처리 기록',()=>dialogRun(()=>{
+          commit({action:'confirmPrecision',id:item.id,note:note.value},'처리 근거를 저장했습니다. 승인 상태는 유지됩니다.');
+          editor.close();
+        })));
+      }
       extra.push(button(item.status==='approved'?'승인 취소':'분류 승인',()=>dialogRun(()=>{
         const approved=item.status!=='approved';
         if(approved&&!confirm('이 분류를 승인할까요?'))return;
@@ -393,6 +435,15 @@ async function start(){
         commit({action:'reject',id:item.id},'분류를 반려했습니다.');editor.close();
       })));
       if(itemKind==='type'){
+        const correction=precision?.courses.find(row=>row.courseId===courseId)?.corrections.find(row=>row.id===item.id);
+        if(correction&&Object.keys(correction.from).every(key=>item.representativeQuestion[key]===correction.from[key])){
+          extra.push(button('대표 문항 수정안 채우기',()=>dialogRun(()=>{
+            if(Object.entries(correction.from).some(([key,value])=>form.elements.namedItem(key).value!==value))
+              throw Error('편집 중인 문항이 있습니다. 저장하거나 검수 창을 다시 여세요.');
+            for(const [key,value] of Object.entries(correction.fields))form.elements.namedItem(key).value=value;
+            get('tx-error').textContent='수정안을 채웠습니다. 확인하고 저장하세요.';
+          })));
+        }
         extra.push(button(verified?'대표 문항 승인 취소':'대표 문항 승인',()=>dialogRun(()=>{
           if(!verified&&['prompt','answer','solutionCheck'].some(key=>
             form.elements.namedItem(key).value.trim()!==item.representativeQuestion[key].trim()))throw Error('수정한 대표 문항을 먼저 저장하세요.');
@@ -460,6 +511,23 @@ async function start(){
   }
   get('tx-backup').onclick=()=>download('mnm-taxonomy-integrated-review.json',reviewBackup(state,legacyNow()));
   get('tx-export').onclick=()=>download('mnm-taxonomy-approved-transfer.json',approvedExport(model,view));
+  get('tx-precision-import').onclick=()=>get('tx-precision-file').click();
+  get('tx-precision-file').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    try{
+      if(file.size>8*1024*1024)throw Error('8MB 이하의 정밀 검수 JSON을 선택하세요.');
+      const evidence=readPrecisionReview(JSON.parse(await file.text()),model);
+      if(localStorage.getItem(precisionStorageKey)!==storedPrecision)
+        throw Error('다른 탭에서 정밀 검수 근거를 갱신했습니다.');
+      const encoded=JSON.stringify(evidence);
+      localStorage.setItem(precisionStorageKey,encoded);
+      storedPrecision=encoded;precision=evidence;
+      if(editor.open)editor.close();
+      reset();
+      tell(evidence.courses.length+'개 과정의 정밀 검수 근거를 불러왔습니다.');
+    }catch(error){tell('정밀 검수 불러오기 실패 · '+error.message,true);}
+  };
   get('tx-import').onclick=()=>get('tx-file').click();
   get('tx-file').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
@@ -503,10 +571,11 @@ async function start(){
   }
   window.addEventListener('storage',e=>{
     if(e.key===reviewStorageKey){restoreStored();tell('다른 탭의 통합 검수 기록을 불러왔습니다.');}
+    if(e.key===precisionStorageKey){if(editor.open)editor.close();restorePrecision();reset();}
     if([bookmarkStorageKey,'mnm-taxonomy-review-v2','mnm-taxonomy-review-v2-trash'].includes(e.key))refresh();
   });
   window.addEventListener('hashchange',route);
-  restoreStored();route();
+  restorePrecision();restoreStored();route();
 }
 
 start().catch(error=>{(get('tx-loading')||get('tx-status')).textContent='통합 검수 자료 연결 실패 · '+error.message;});

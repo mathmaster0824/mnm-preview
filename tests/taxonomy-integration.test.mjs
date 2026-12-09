@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {applyReview, approvedExport, approvalProblem, emptyReview, openDataset, restoreBackup,
   reviewBackup, reviewView} from '../taxonomy-integration.mjs';
+import {readPrecisionReview} from '../taxonomy-precision.mjs';
 
 const load=async file=>JSON.parse(await readFile(new URL('../'+file,import.meta.url),'utf8'));
 const [raw,audit,bookmarks]=await Promise.all([
@@ -107,4 +108,28 @@ test('통합 백업은 수정, 보관, 승인 및 기존 스냅샷을 담고 복
   assert.equal(view.byId.get(type).status,'approved');
   assert.equal(view.resolve(one),two);
   assert.equal(imported.state.history.length,3);
+});
+
+test('정밀 근거를 읽어도 승인 기록은 유지하고 확인 근거가 없으면 연동만 보류한다',()=>{
+  const issue={id:type,kind:'type',check:'math',status:'issue',evidence:'합성 독립 검수 지적'};
+  const source={dataset:'mnm-taxonomy-full-review',schemaVersion:1,productionApproved:false,
+    sourceRevision:model.revision,reviewId:'a'.repeat(64),courses:
+      [...model.courses.keys()].map(courseId=>({courseId,findings:courseId==='M1-1'?[issue]:[]}))};
+  const precision=readPrecisionReview(source,model);
+  const f=fixture();
+  f.action({action:'approve',id:type});
+  let state=f.getState();
+  const current=()=>reviewView(model,state,null,bookmarks.courses,precision);
+  assert.equal(current().byId.get(type).status,'approved');
+  assert.equal(approvedExport(model,current()).records.length,0);
+  assert.throws(()=>applyReview(model,state,current(),{action:'verifyRepresentative',id:type,verified:true}),/독립 풀이/);
+  state=applyReview(model,state,current(),{action:'confirmPrecision',id:type,note:'합성 조건 검토를 마쳤음'});
+  assert.equal(current().byId.get(type).status,'approved');
+  assert.deepEqual(approvedExport(model,current()).records.map(row=>row.id),[type]);
+  assert.equal(restoreBackup(reviewBackup(state,null),model).state.history.at(-1).precision.note,'합성 조건 검토를 마쳤음');
+  state=applyReview(model,state,current(),{action:'edit',id:type,fields:{name:'조건 수정한 기존 ID'}});
+  assert.match(approvalProblem(current().byId.get(type),current()),/정밀 검수/);
+  const wrong=structuredClone(source);
+  wrong.courses.find(row=>row.courseId==='M1-1').findings[0].id='nonexistent';
+  assert.throws(()=>readPrecisionReview(wrong,model),/근거 또는 ID/);
 });

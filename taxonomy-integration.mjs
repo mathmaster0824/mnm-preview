@@ -1,3 +1,5 @@
+import {precisionIndex} from './taxonomy-precision.mjs';
+
 export const reviewStorageKey = 'mnm-taxonomy-integrated-review-v1';
 export const stageNames = ['개념', '유형', '심화'];
 const statusNames = ['candidate', 'approved', 'rejected'];
@@ -153,7 +155,7 @@ export function compareLegacy(model,legacy){
   return {snapshot,conflicts,matched,legacyOnly,legacyOnlyUnits};
 }
 
-export function reviewView(model,state,legacy,bookmarkCourses){
+export function reviewView(model,state,legacy,bookmarkCourses,precision=null){
   const comparison=compareLegacy(model,legacy), src=comparison.snapshot;
   const official=indexedAreas({courses:bookmarkCourses});
   const areas=new Map([...model.areas].map(([id,a])=>[id,official.get(id)||{...a,archived:true}]));
@@ -213,7 +215,10 @@ export function reviewView(model,state,legacy,bookmarkCourses){
     }
     return current;
   });
-  return {records,active,byId:new Map(active.map(item=>[item.id,item])),areas,units,concepts,comparison,resolve};
+  const precisionDecisions=new Map(state.history.filter(row=>row.action==='confirmPrecision')
+    .map(row=>[row.ids[0],row.precision]));
+  return {records,active,byId:new Map(active.map(item=>[item.id,item])),areas,units,concepts,comparison,resolve,
+    precisionId:precision?.reviewId,precisionFindings:precisionIndex(precision),precisionDecisions};
 }
 
 export function validateReview(value,model){
@@ -252,6 +257,11 @@ export function validateReview(value,model){
   }
   if(!value.history.every(entry=>plain(entry)&&text(entry.action,80,false)&&text(entry.at,60,false)&&validIds(entry.ids)&&entry.ids.every(id=>idKind.has(id))))
     throw Error('수정 기록이 올바르지 않습니다.');
+  for(const entry of value.history.filter(row=>row.action==='confirmPrecision')){
+    const decision=entry.precision;
+    if(entry.ids.length!==1||!plain(decision)||!/^[a-f0-9]{64}$/.test(decision.reviewId)||
+      !text(decision.note,500,false)||!text(decision.record,35000,false))throw Error('정밀 검수 확인 기록을 확인하세요.');
+  }
   return value;
 }
 
@@ -278,15 +288,29 @@ function checkConnections(item,view){
   }
 }
 
+function precisionSnapshot(item){
+  return JSON.stringify({...pick(item,['name','unitId','conceptId','stage',...links,'bookmarkAreaIds']),
+    question:pick(item.representativeQuestion||{},['prompt','answer','solutionCheck'])});
+}
+
+export function outstandingPrecision(item,view){
+  const issues=(view.precisionFindings.get(item.id)||[]).filter(finding=>finding.status==='issue');
+  if(!issues.length)return [];
+  const saved=view.precisionDecisions.get(item.id);
+  return saved?.reviewId===view.precisionId&&saved.record===precisionSnapshot(item)?[]:issues;
+}
+
 export function approvalProblem(item,view){
   if(item.unresolvedIds?.length)return '삭제되었거나 없는 TYPE·SKILL 연결을 수정하세요.';
   if(item.kind==='type'&&!item.bookmarkAreaIds.length)return '책갈피 영역을 연결한 뒤 승인하세요.';
+  if(outstandingPrecision(item,view).length)return '정밀 검수 지적을 검토하고 처리 근거를 기록하세요.';
   try{checkConnections(item,view);return '';}catch(error){return error.message;}
 }
 
 export function applyReview(model,state,view,command,{idFactory=()=>crypto.randomUUID(),now=()=>new Date().toISOString()}={}){
   const next=structuredClone(state), at=now(), before={}, ids=[];
   const item=view.byId.get(command.id), action=command.action;
+  let precision;
   const edit=(record,fields)=>{
     assertRecordFields(fields,record.kind);
     before[record.id]=pick(record,Object.keys(fields));
@@ -335,10 +359,17 @@ export function applyReview(model,state,view,command,{idFactory=()=>crypto.rando
       if(fields.bookmarkAreaIds&&!same(fields.bookmarkAreaIds,item.bookmarkAreaIds))fields.reviewedBookmarkAreaIds=[];
       checkConnections({...item,...fields},view);
       edit(item,{...fields,status:'candidate'});
+    }else if(action==='confirmPrecision'){
+      const note=command.note?.trim();
+      if(!outstandingPrecision(item,view).length||!text(note,500,false))throw Error('정밀 검수 지적의 처리 근거를 입력하세요.');
+      precision={reviewId:view.precisionId,record:precisionSnapshot(item),note};
+      ids.push(item.id);
     }else if(action==='verifyRepresentative'){
       const question=item.representativeQuestion;
       if(!question||!['prompt','answer','solutionCheck'].every(key=>question[key].trim()))
         throw Error('대표 문항, 정답, 핵심 풀이를 먼저 입력하세요.');
+      if(command.verified&&outstandingPrecision(item,view).some(finding=>finding.check==='math'))
+        throw Error('독립 풀이·조건 지적을 처리한 뒤 대표 문항을 승인하세요.');
       edit(item,{representativeQuestion:{...question,reviewStatus:command.verified?'approved':'pending_director_review'}});
     }else if(action==='verifyBookmarks'){
       if(item.kind!=='type'||!item.bookmarkAreaIds.length)throw Error('저장된 책갈피 연결이 없습니다.');
@@ -379,7 +410,7 @@ export function applyReview(model,state,view,command,{idFactory=()=>crypto.rando
         ...(item.kind==='type'&&{representativeQuestion:{origin:'review_added',prompt:'',answer:'',solutionCheck:'',reviewStatus:'pending_director_review'}})});
     }else throw Error('지원하지 않는 검수 작업입니다.');
   }
-  next.history.push({action,ids:unique(ids),at,before});
+  next.history.push({action,ids:unique(ids),at,before,...(precision&&{precision})});
   return validateReview(next,model);
 }
 

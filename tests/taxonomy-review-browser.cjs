@@ -33,7 +33,7 @@ async function run(){
   };
   const files=new Set(['index.html','bookmark-areas.mjs','bookmark-print.mjs','bookmark-review.mjs','bookmark-review.css',
     'mnm-bookmark-areas-v1.json','mnm-taxonomy-integrated-candidate.json','mnm-taxonomy-integration-audit.json',
-    'taxonomy-integration.mjs','taxonomy-review.mjs','taxonomy-integration.css']);
+    'taxonomy-integration.mjs','taxonomy-review.mjs','taxonomy-precision.mjs','taxonomy-integration.css']);
   const server=createServer(async (req,res)=>{
     const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
     if(!files.has(name))return res.writeHead(404).end();
@@ -206,6 +206,35 @@ async function run(){
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(errors,[]);
     pass('기존 책갈피에서 승인 여부를 바꾸지 않고 연결 TYPE 조회 및 모바일 폭 검사');
+    if(process.env.MNM_PRECISION_FIXTURE){
+      await page.setViewportSize({width:1280,height:1000});
+      const beforePrecision=await download('통합 검수 JSON 백업');
+      await panel.locator('#tx-precision-file').setInputFiles(process.env.MNM_PRECISION_FIXTURE);
+      await panel.getByText('17개 과정의 정밀 검수 근거를 불러왔습니다.').waitFor();
+      assert.deepEqual((await download('통합 검수 JSON 백업')).state,beforePrecision.state);
+      await filter.selectOption('E6-2');
+      await panel.locator('#tx-issue-filter').selectOption('precision');
+      const corrected='E6-2-DRAFT-U04-C01-T06';
+      await browse(corrected);
+      await editor.getByText('정밀 검수 근거',{exact:true}).waitFor();
+      await editor.getByRole('button',{name:'대표 문항 수정안 채우기'}).click();
+      assert.match(await editor.getByLabel('대표 문항',{exact:true}).inputValue(),/A는 12개, B는 18개/);
+      await save();
+      await page.reload();
+      await filter.selectOption('E6-2');
+      await browse(corrected);
+      assert.match(await editor.getByLabel('대표 문항',{exact:true}).inputValue(),/A는 12개, B는 18개/);
+      await editor.getByLabel('검수 지적 처리 근거').fill('합성 원장 상호작용 테스트');
+      await editor.getByRole('button',{name:'저장된 항목의 지적 처리 기록'}).click();
+      await editor.waitFor({state:'hidden'});
+      const after=await download('통합 검수 JSON 백업');
+      assert.equal(after.state.edits[corrected].status,'candidate');
+      assert.equal(after.state.edits[corrected].representativeQuestion.reviewStatus,'pending_director_review');
+      assert.equal(after.state.history.at(-1).action,'confirmPrecision');
+      assert.deepEqual(await readStored(),original);
+      assert.deepEqual(errors,[]);
+      pass('실제 17과정 근거 불러오기, 원본 ID와 승인 기록 보존, 수정안 명시 저장·지적 처리 및 재접속');
+    }
     console.log('TOTAL '+checks+' '+(live?'deployed':'local'));
   }finally{
     await browser.close();
